@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meal Planner</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3, #fff7ed);
+      min-height: 100vh;
+      padding: 30px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 40px;
+      color: #be185d;
+    }
+
+    .subtitle {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 18px;
+      color: #6b7280;
+    }
+
+    .top-box {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      margin-bottom: 25px;
+    }
+
+    .top-box h2 {
+      margin-bottom: 15px;
+      color: #db2777;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+    }
+
+    input, select, button, textarea {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      font-size: 15px;
+      width: 100%;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .add-btn {
+      background: #ec4899;
+      color: white;
+    }
+
+    .add-btn:hover {
+      background: #db2777;
+    }
+
+    .clear-btn {
+      background: #f97316;
+      color: white;
+      margin-top: 15px;
+    }
+
+    .clear-btn:hover {
+      background: #ea580c;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .day-card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .day-card h3 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #7c3aed;
+      font-size: 24px;
+    }
+
+    .meal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .meal-item {
+      background: #faf5ff;
+      border-left: 6px solid #d946ef;
+      padding: 12px;
+      border-radius: 14px;
+      position: relative;
+    }
+
+    .meal-type {
+      font-weight: bold;
+      color: #a21caf;
+      margin-bottom: 5px;
+    }
+
+    .meal-name {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .meal-calories {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .meal-notes {
+      font-size: 14px;
+      margin-top: 6px;
+      color: #444;
+    }
+
+    .delete-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .delete-btn:hover {
+      background: #dc2626;
+    }
+
+    .empty {
+      text-align: center;
+      color: #9ca3af;
+      font-style: italic;
+      margin-top: 10px;
+    }
+
+    .total-box {
+      margin-top: 25px;
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .total-box h2 {
+      color: #0f766e;
+      margin-bottom: 8px;
+    }
+
+    .footer-text {
+      margin-top: 20px;
+      text-align: center;
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Weekly Meal Planner</h1>
+    <p class="subtitle">Plan your meals for the whole week</p>
+
+    <div class="top-box">
+      <h2>Add a Meal</h2>
+      <div class="form-grid">
+        <select id="day">
+          <option value="Monday">Monday</option>
+          <option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option>
+          <option value="Thursday">Thursday</option>
+          <option value="Friday">Friday</option>
+          <option value="Saturday">Saturday</option>
+          <option value="Sunday">Sunday</option>
+        </select>
+
+        <select id="mealType">
+          <option value="Breakfast">Breakfast</option>
+          <option value="Lunch">Lunch</option>
+          <option value="Dinner">Dinner</option>
+          <option value="Snack">Snack</option>
+        </select>
+
+        <input type="text" id="mealName" placeholder="Enter meal name" />
+        <input type="number" id="calories" placeholder="Calories" />
+      </div>
+
+      <div style="margin-top: 15px;">
+        <textarea id="notes" placeholder="Extra notes (optional)"></textarea>
+      </div>
+
+      <div style="margin-top: 15px;">
+        <button class="add-btn" onclick="addMeal()">Add Meal</button>
+        <button class="clear-btn" onclick="clearAllMeals()">Clear All Meals</button>
+      </div>
+    </div>
+
+    <div class="days-grid" id="planner"></div>
+
+    <div class="total-box">
+      <h2>Total Weekly Calories</h2>
+      <p id="totalCalories">0</p>
+    </div>
+
+    <p class="footer-text">Your meals are saved automatically in your browser.</p>
+  </div>
+
+  <script>
+    const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    let meals = JSON.parse(localStorage.getItem("meals")) || [];
+
+    function saveMeals() {
+      localStorage.setItem("meals", JSON.stringify(meals));
+    }
+
+    function renderPlanner() {
+      const planner = document.getElementById("planner");
+      const totalCaloriesEl = document.getElementById("totalCalories");
+      planner.innerHTML = "";
+
+      let totalCalories = 0;
+
+      days.forEach(day => {
+        const dayMeals = meals.filter(meal => meal.day === day);
+
+        const card = document.createElement("div");
+        card.className = "day-card";
+
+        let mealsHTML = "";
+        if (dayMeals.length === 0) {
+          mealsHTML = `<p class="empty">No meals added yet</p>`;
+        } else {
+          mealsHTML = `<ul class="meal-list">` + dayMeals.map(meal => {
+            totalCalories += Number(meal.calories) || 0;
+            return `
+              <li class="meal-item">
+                <button class="delete-btn" onclick="deleteMeal(${meal.id})">Delete</button>
+                <div class="meal-type">${meal.type}</div>
+                <div class="meal-name">${meal.name}</div>
+                <div class="meal-calories">${meal.calories || 0} calories</div>
+                ${meal.notes ? `<div class="meal-notes">${meal.notes}</div>` : ""}
+              </li>
+            `;
+          }).join("") + `</ul>`;
+        }
+
+        card.innerHTML = `
+          <h3>${day}</h3>
+          ${mealsHTML}
+        `;
+
+        planner.appendChild(card);
+      });
+
+      totalCaloriesEl.textContent = totalCalories;
+    }
+
+    function addMeal() {
+      const day = document.getElementById("day").value;
+      const type = document.getElementById("mealType").value;
+      const name = document.getElementById("mealName").value.trim();
+      const calories = document.getElementById("calories").value;
+      const notes = document.getElementById("notes").value.trim();
+
+      if (name === "") {
+        alert("Please enter a meal name.");
+        return;
+      }
+
+      const meal = {
+        id: Date.now(),
+        day,
+        type,
+        name,
+        calories,
+        notes
+      };
+
+      meals.push(meal);
+      saveMeals();
+      renderPlanner();
+
+      document.getElementById("mealName").value = "";
+      document.getElementById("calories").value = "";
+      document.getElementById("notes").value = "";
+    }
+
+    function deleteMeal(id) {
+      meals = meals.filter(meal => meal.id !== id);
+      saveMeals();
+      renderPlanner();
+    }
+
+    function clearAllMeals() {
+      const sure = confirm("Are you sure you want to delete all meals?");
+      if (sure) {
+        meals = [];
+        saveMeals();
+        renderPlanner();
+      }
+    }
+
+    renderPlanner();
+  </script>
+</body>
+</html>
